@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project decisions
+- Keep the app on TanStack Start and isolate the client-loaded, plain Three.js homepage stage in `src/lib/carStage.ts`, driven by GSAP ScrollTrigger with no React in that file. Why: the scene is browser-only and should stay separate from route rendering.
+- Before changing the 3D stage, its rendering, or its performance, read the `3d-game` skill. Why: Three.js rendering issues often need diagnosis beyond the obvious surface-level fix.
