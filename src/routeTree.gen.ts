@@ -10,33 +10,130 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AProposRouteImport } from './routes/a-propos'
+import { Route as ConditionsDeLocationRouteImport } from './routes/conditions-de-location'
+import { Route as ContactezLamyacarsRouteImport } from './routes/contactez-lamyacars'
+import { Route as LocationVoitureAeroportCasablancaRouteImport } from './routes/location-voiture-aeroport-casablanca'
+import { Route as LocationVoitureLongueDureeCasablancaRouteImport } from './routes/location-voiture-longue-duree-casablanca'
+import { Route as NosVoituresRouteImport } from './routes/nos-voitures'
+import { Route as CarSlugRouteImport } from './routes/car.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AProposRoute = AProposRouteImport.update({
+  id: '/a-propos',
+  path: '/a-propos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsDeLocationRoute = ConditionsDeLocationRouteImport.update({
+  id: '/conditions-de-location',
+  path: '/conditions-de-location',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactezLamyacarsRoute = ContactezLamyacarsRouteImport.update({
+  id: '/contactez-lamyacars',
+  path: '/contactez-lamyacars',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocationVoitureAeroportCasablancaRoute =
+  LocationVoitureAeroportCasablancaRouteImport.update({
+    id: '/location-voiture-aeroport-casablanca',
+    path: '/location-voiture-aeroport-casablanca',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LocationVoitureLongueDureeCasablancaRoute =
+  LocationVoitureLongueDureeCasablancaRouteImport.update({
+    id: '/location-voiture-longue-duree-casablanca',
+    path: '/location-voiture-longue-duree-casablanca',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const NosVoituresRoute = NosVoituresRouteImport.update({
+  id: '/nos-voitures',
+  path: '/nos-voitures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarSlugRoute = CarSlugRouteImport.update({
+  id: '/car/$slug',
+  path: '/car/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/conditions-de-location': typeof ConditionsDeLocationRoute
+  '/contactez-lamyacars': typeof ContactezLamyacarsRoute
+  '/location-voiture-aeroport-casablanca': typeof LocationVoitureAeroportCasablancaRoute
+  '/location-voiture-longue-duree-casablanca': typeof LocationVoitureLongueDureeCasablancaRoute
+  '/nos-voitures': typeof NosVoituresRoute
+  '/car/$slug': typeof CarSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/conditions-de-location': typeof ConditionsDeLocationRoute
+  '/contactez-lamyacars': typeof ContactezLamyacarsRoute
+  '/location-voiture-aeroport-casablanca': typeof LocationVoitureAeroportCasablancaRoute
+  '/location-voiture-longue-duree-casablanca': typeof LocationVoitureLongueDureeCasablancaRoute
+  '/nos-voitures': typeof NosVoituresRoute
+  '/car/$slug': typeof CarSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/a-propos': typeof AProposRoute
+  '/conditions-de-location': typeof ConditionsDeLocationRoute
+  '/contactez-lamyacars': typeof ContactezLamyacarsRoute
+  '/location-voiture-aeroport-casablanca': typeof LocationVoitureAeroportCasablancaRoute
+  '/location-voiture-longue-duree-casablanca': typeof LocationVoitureLongueDureeCasablancaRoute
+  '/nos-voitures': typeof NosVoituresRoute
+  '/car/$slug': typeof CarSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/a-propos'
+    | '/conditions-de-location'
+    | '/contactez-lamyacars'
+    | '/location-voiture-aeroport-casablanca'
+    | '/location-voiture-longue-duree-casablanca'
+    | '/nos-voitures'
+    | '/car/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/a-propos'
+    | '/conditions-de-location'
+    | '/contactez-lamyacars'
+    | '/location-voiture-aeroport-casablanca'
+    | '/location-voiture-longue-duree-casablanca'
+    | '/nos-voitures'
+    | '/car/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/a-propos'
+    | '/conditions-de-location'
+    | '/contactez-lamyacars'
+    | '/location-voiture-aeroport-casablanca'
+    | '/location-voiture-longue-duree-casablanca'
+    | '/nos-voitures'
+    | '/car/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AProposRoute: typeof AProposRoute
+  ConditionsDeLocationRoute: typeof ConditionsDeLocationRoute
+  ContactezLamyacarsRoute: typeof ContactezLamyacarsRoute
+  LocationVoitureAeroportCasablancaRoute: typeof LocationVoitureAeroportCasablancaRoute
+  LocationVoitureLongueDureeCasablancaRoute: typeof LocationVoitureLongueDureeCasablancaRoute
+  NosVoituresRoute: typeof NosVoituresRoute
+  CarSlugRoute: typeof CarSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +145,69 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/a-propos': {
+      id: '/a-propos'
+      path: '/a-propos'
+      fullPath: '/a-propos'
+      preLoaderRoute: typeof AProposRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions-de-location': {
+      id: '/conditions-de-location'
+      path: '/conditions-de-location'
+      fullPath: '/conditions-de-location'
+      preLoaderRoute: typeof ConditionsDeLocationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contactez-lamyacars': {
+      id: '/contactez-lamyacars'
+      path: '/contactez-lamyacars'
+      fullPath: '/contactez-lamyacars'
+      preLoaderRoute: typeof ContactezLamyacarsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/location-voiture-aeroport-casablanca': {
+      id: '/location-voiture-aeroport-casablanca'
+      path: '/location-voiture-aeroport-casablanca'
+      fullPath: '/location-voiture-aeroport-casablanca'
+      preLoaderRoute: typeof LocationVoitureAeroportCasablancaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/location-voiture-longue-duree-casablanca': {
+      id: '/location-voiture-longue-duree-casablanca'
+      path: '/location-voiture-longue-duree-casablanca'
+      fullPath: '/location-voiture-longue-duree-casablanca'
+      preLoaderRoute: typeof LocationVoitureLongueDureeCasablancaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nos-voitures': {
+      id: '/nos-voitures'
+      path: '/nos-voitures'
+      fullPath: '/nos-voitures'
+      preLoaderRoute: typeof NosVoituresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/car/$slug': {
+      id: '/car/$slug'
+      path: '/car/$slug'
+      fullPath: '/car/$slug'
+      preLoaderRoute: typeof CarSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AProposRoute: AProposRoute,
+  ConditionsDeLocationRoute: ConditionsDeLocationRoute,
+  ContactezLamyacarsRoute: ContactezLamyacarsRoute,
+  LocationVoitureAeroportCasablancaRoute:
+    LocationVoitureAeroportCasablancaRoute,
+  LocationVoitureLongueDureeCasablancaRoute:
+    LocationVoitureLongueDureeCasablancaRoute,
+  NosVoituresRoute: NosVoituresRoute,
+  CarSlugRoute: CarSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

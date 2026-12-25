@@ -1,0 +1,27 @@
+{
+  "name": "fiat-scudo",
+  "desktop": {
+    "path": "d",
+    "frames": 168,
+    "width": 1600,
+    "height": 900,
+    "edges": {
+      "top": "#030304",
+      "right": "#07090A",
+      "bottom": "#121519",
+      "left": "#050607"
+    }
+  },
+  "mobile": {
+    "path": "m",
+    "frames": 84,
+    "width": 860,
+    "height": 860,
+    "edges": {
+      "top": "#040506",
+      "right": "#090B0D",
+      "bottom": "#15191D",
+      "left": "#0A0B0D"
+    }
+  }
+}

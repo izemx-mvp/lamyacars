@@ -1,0 +1,27 @@
+{
+  "name": "range-rover",
+  "desktop": {
+    "path": "d",
+    "frames": 150,
+    "width": 1600,
+    "height": 900,
+    "edges": {
+      "top": "#040506",
+      "right": "#070809",
+      "bottom": "#121519",
+      "left": "#060709"
+    }
+  },
+  "mobile": {
+    "path": "m",
+    "frames": 80,
+    "width": 860,
+    "height": 860,
+    "edges": {
+      "top": "#060708",
+      "right": "#0B0C0F",
+      "bottom": "#15181D",
+      "left": "#080A0B"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lamyacars, test du scroll</title><style>
+
+*{box-sizing:border-box;margin:0}html{background:#0A0C0E;color:#fff;font-family:"Archivo Variable",Arial,sans-serif}
+#track{height:720vh}#pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}canvas{position:absolute;inset:0;width:100%;height:100%}
+header{position:absolute;z-index:5;top:0;left:0;right:0;padding:14px 5vw;transition:background .35s}header.solid{background:#0A0C0E}header img{height:52px;display:block;margin-left:-14px}
+#trail{position:absolute;z-index:3;top:-5%;bottom:-5%;left:0;width:9vw;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,rgba(0,149,217,.08) 50%,rgba(0,149,217,.45) 95%,#7fd4ff 99%,#fff);transform-origin:right}
+.t{position:absolute;z-index:4;inset:0;opacity:0;visibility:hidden}.t.l{color:#0A0C0E}.t.l p{color:#4B555E}.t.l b{color:#0A0C0E}
+h1,h2{position:absolute;left:5vw;top:14svh;max-width:min(62vw,1100px);font-stretch:125%;font-weight:700;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;font-size:clamp(30px,min(4vw,7.4svh),76px)}h2 i{font-style:italic}
+p{position:absolute;left:5vw;bottom:6svh;font-size:17px;line-height:1.5;color:#C3CAD0;max-width:44ch}b{color:#fff;font-weight:600}
+@media(max-aspect-ratio:1/1){#track{height:560vh}header{padding:12px 24px}h1,h2,p{position:static;max-width:none}.t{inset:auto 24px auto 24px;top:calc(9svh + 90vw)}h1,h2{font-size:clamp(25px,6.9vw,52px)}p{margin-top:16px}#trail{width:22vw}}
+</style></head><body><div id="track"><div id="pin"><canvas id="c"></canvas><div id="trail"></div><header><img src="../public/brand/lamyacars-logo-white.webp" alt="Lamyacars"></header>
+<div class="t" data-a="-1" data-b=".10"><h1>Location de voitures de luxe à Casablanca</h1><p>Du Range Rover Sport à la citadine, livré chez vous ou à l'aéroport Mohammed V.</p></div>
+<div class="t" data-a=".13" data-b=".28"><h2><i>Range Rover Sport</i></h2><p>5 places, 5 bagages, automatique<br><b>À partir de 3 991 DH par jour</b></p></div>
+<div class="t" data-a=".31" data-b=".47"><h2>Assurance tous risques incluse</h2><p>Kilométrage illimité et assistance 24h/24 pendant votre location.</p></div>
+<div class="t l" data-a=".60" data-b=".73"><h2>Et pour tous les jours</h2><p>Des citadines aux SUV familiaux.<br><b>42 voitures, dès 199 DH par jour</b></p></div>
+<div class="t l" data-a=".76" data-b="2"><h2><i>Renault Clio 5</i></h2><p>5 places, 3 bagages, manuelle<br><b>À partir de 300 DH par jour</b></p></div>
+</div></div><script>
+const S=(()=>{const n={"r": {"d": 150, "m": 80}, "c": {"d": 130, "m": 70}},f={r:'range-rover',c:'clio'},o={};for(const k in n){o[k]={};for(const s in n[k])o[k][s]=Array.from({length:n[k][s]},(_,i)=>`../public/sequence/${f[k]}/${s}/${String(i+1).padStart(3,'0')}.webp`)}return o})(),$=q=>document.querySelector(q),c=$('#c'),x=c.getContext('2d'),T=[...document.querySelectorAll('.t')],tr=$('#track'),hd=$('header'),tl=$('#trail'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R0=.05,R1=.48,W0=.49,W1=.59,C0=.57,C1=.96,cl=v=>Math.min(1,Math.max(0,v));let set,I={},cur=0,key='';
+function load(){const k=innerWidth/innerHeight<=1?'m':'d';if(k===set)return;set=k;for(const n of['r','c'])I[n]=S[n][k].map(s=>{const m=new Image();m.onload=()=>{key=''};m.src=s;return m})}
+function size(){load();const r=Math.min(devicePixelRatio||1,2);c.width=c.clientWidth*r;c.height=c.clientHeight*r;key=''}
+function near(a,i){for(let d=0;d<a.length;d++)for(const j of[i-d,i+d])if(a[j]&&a[j].naturalWidth)return a[j]}
+function car(n,i){const m=near(I[n],i),W=c.width,H=c.height;if(!m)return;x.imageSmoothingQuality='high';
+if(set==='d'){const s=Math.max(W/m.naturalWidth,H/m.naturalHeight),w=m.naturalWidth*s,h=m.naturalHeight*s;x.drawImage(m,(W-w)*.72,(H-h)*.7,w,h)}
+else{const h=W,y=H*.09,B=n==='r'?'10,12,14':'222,224,227',f=(a,b,p,q)=>{const g=x.createLinearGradient(0,a,0,b);g.addColorStop(0,`rgba(${B},${p})`);g.addColorStop(1,`rgba(${B},${q})`);x.fillStyle=g;x.fillRect(0,Math.min(a,b)-1,W,b-a+3)};x.fillStyle=`rgb(${B})`;x.fillRect(0,0,W,H);x.drawImage(m,0,y,W,h);f(y,y+h*.18,1,0);f(y+h*.74,y+h,0,1)}}
+function tick(){const p=cl(scrollY/(tr.offsetHeight-innerHeight));cur+=(p-cur)*(still?1:.13);if(Math.abs(p-cur)<.0003)cur=p;
+const nr=I.r.length,nc=I.c.length,i=Math.round(cl((cur-R0)/(R1-R0))*(nr-1)),j=Math.round(cl((cur-C0)/(C1-C0))*(nc-1)),w=cl((cur-W0)/(W1-W0)),k=[i,j,w.toFixed(4)].join();
+if(k!==key){key=k;const W=c.width,H=c.height;if(w<1)car('r',i);if(w>0){x.save();x.beginPath();x.rect(0,0,W*w,H);x.clip();car('c',j);x.restore()}
+tl.style.opacity=w>0&&w<1?Math.min(1,w*12,(1-w)*12):0;tl.style.transform=`translateX(calc(${w*100}vw - 100%))`;hd.classList.toggle('solid',w>.12)}
+for(const e of T){const a=+e.dataset.a,b=+e.dataset.b,o=Math.min(cl((cur-a)/.025),cl((b-cur)/.025));e.style.opacity=o;e.style.visibility=o?'visible':'hidden';e.style.transform=`translateY(${(1-o)*(cur<(a+b)/2?18:-18)}px)`}
+requestAnimationFrame(tick)}addEventListener('resize',size);size();tick();</script></body></html>

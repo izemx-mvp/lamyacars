@@ -1,0 +1,27 @@
+{
+  "name": "clio",
+  "desktop": {
+    "path": "d",
+    "frames": 130,
+    "width": 1600,
+    "height": 900,
+    "edges": {
+      "top": "#D7D9DD",
+      "right": "#D8DADD",
+      "bottom": "#E0E2E5",
+      "left": "#D6D8DC"
+    }
+  },
+  "mobile": {
+    "path": "m",
+    "frames": 70,
+    "width": 860,
+    "height": 860,
+    "edges": {
+      "top": "#DCDEE1",
+      "right": "#DCDEE1",
+      "bottom": "#E1E2E5",
+      "left": "#D9DBDE"
+    }
+  }
+}

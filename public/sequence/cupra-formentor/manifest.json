@@ -1,0 +1,27 @@
+{
+  "name": "cupra-formentor",
+  "desktop": {
+    "path": "d",
+    "frames": 148,
+    "width": 1600,
+    "height": 900,
+    "edges": {
+      "top": "#D7D9DC",
+      "right": "#D8DBDE",
+      "bottom": "#DFE2E4",
+      "left": "#D6D9DC"
+    }
+  },
+  "mobile": {
+    "path": "m",
+    "frames": 76,
+    "width": 860,
+    "height": 860,
+    "edges": {
+      "top": "#DBDDE0",
+      "right": "#DADDE0",
+      "bottom": "#DFE2E5",
+      "left": "#DBDCDF"
+    }
+  }
+}
